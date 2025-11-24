@@ -1,0 +1,682 @@
+/* CSS Variables for Theming */
+:root {
+    /* Light Theme */
+    --bg-primary: #f5f5f5;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f9f9f9;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-tertiary: #999999;
+    --border-color: #e0e0e0;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --primary-color: #4a90e2;
+    --primary-hover: #357abd;
+    --danger-color: #e74c3c;
+    --danger-hover: #c0392b;
+    --success-color: #27ae60;
+    --category-travel: #3498db;
+    --category-food: #e67e22;
+    --category-rent: #9b59b6;
+    --category-other: #95a5a6;
+}
+
+[data-theme="dark"] {
+    /* Dark Theme */
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-tertiary: #252525;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-tertiary: #999999;
+    --border-color: #404040;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --primary-color: #5ba3f5;
+    --primary-hover: #4a90e2;
+    --danger-color: #ff6b6b;
+    --danger-hover: #e74c3c;
+    --success-color: #51cf66;
+    --category-travel: #5dade2;
+    --category-food: #f39c12;
+    --category-rent: #bb8fce;
+    --category-other: #b2babb;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px;
+    width: 100%;
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    flex: 1;
+    min-width: 200px;
+}
+
+.theme-toggle {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    min-height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-hover);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-icon {
+    font-size: 1.5rem;
+}
+
+/* Section Styles */
+section {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    transition: background-color 0.3s ease;
+}
+
+section h2 {
+    font-size: 1.35rem;
+    margin-bottom: 18px;
+    color: var(--text-primary);
+}
+
+/* Input Section */
+.input-section {
+    margin-bottom: 30px;
+}
+
+.expense-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 14px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 16px;
+    transition: all 0.3s ease;
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Prevent zoom on iOS when focusing input */
+@media screen and (max-width: 768px) {
+    .form-group input,
+    .form-group select {
+        font-size: 16px;
+    }
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.form-group input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.btn {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 48px;
+    width: 100%;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-edit {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    margin-right: 8px;
+    width: auto;
+    min-height: 44px;
+    flex: 1;
+}
+
+.btn-edit:hover {
+    background: var(--primary-hover);
+}
+
+.btn-edit:active {
+    transform: scale(0.98);
+}
+
+.btn-delete {
+    background: var(--danger-color);
+    color: white;
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    width: auto;
+    min-height: 44px;
+    flex: 1;
+}
+
+.btn-delete:active {
+    transform: scale(0.98);
+}
+
+.btn-delete:hover {
+    background: var(--danger-hover);
+}
+
+/* Summary Section */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.summary-card {
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    border: 2px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.summary-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.summary-amount {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    word-break: break-word;
+}
+
+.category-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.category-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    border-left: 4px solid;
+}
+
+.category-item.travel {
+    border-left-color: var(--category-travel);
+}
+
+.category-item.food {
+    border-left-color: var(--category-food);
+}
+
+.category-item.rent {
+    border-left-color: var(--category-rent);
+}
+
+.category-item.other {
+    border-left-color: var(--category-other);
+}
+
+.category-label {
+    text-transform: capitalize;
+    color: var(--text-secondary);
+}
+
+.category-amount {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Expenses Section */
+.expenses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.expenses-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.expenses-list::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+}
+
+.expenses-list::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.expenses-list::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+}
+
+.expense-item {
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.expense-item:hover {
+    box-shadow: var(--shadow);
+    transform: translateX(5px);
+}
+
+.expense-item.editing {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.expense-description {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    word-break: break-word;
+}
+
+.expense-amount {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
+.expense-category {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    text-align: center;
+    color: white;
+}
+
+.expense-category.travel {
+    background: var(--category-travel);
+}
+
+.expense-category.food {
+    background: var(--category-food);
+}
+
+.expense-category.rent {
+    background: var(--category-rent);
+}
+
+.expense-category.other {
+    background: var(--category-other);
+}
+
+.expense-date {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.expense-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--text-tertiary);
+    padding: 40px;
+    font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .container {
+        padding: 15px;
+    }
+
+    .expense-form {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+
+    .header {
+        padding: 12px 0;
+        margin-bottom: 15px;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    section {
+        padding: 18px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+    }
+
+    section h2 {
+        font-size: 1.25rem;
+        margin-bottom: 15px;
+    }
+
+    .expense-form {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 0;
+    }
+
+    .expense-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .expense-description {
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+    }
+
+    .expense-amount {
+        font-size: 1.3rem;
+        margin: 5px 0;
+    }
+
+    .expense-category {
+        width: fit-content;
+        padding: 8px 14px;
+    }
+
+    .expense-date {
+        font-size: 0.95rem;
+        margin: 5px 0;
+    }
+
+    .expense-actions {
+        justify-content: stretch;
+        margin-top: 10px;
+        width: 100%;
+    }
+
+    .expense-actions .btn {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .summary-card {
+        padding: 18px 15px;
+    }
+
+    .summary-amount {
+        font-size: 1.6rem;
+    }
+
+    .expenses-list {
+        max-height: none;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 0;
+    }
+
+    .header h1 {
+        font-size: 1.35rem;
+        line-height: 1.3;
+    }
+
+    .theme-toggle {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .theme-icon {
+        font-size: 1.3rem;
+    }
+
+    section {
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+    }
+
+    section h2 {
+        font-size: 1.15rem;
+        margin-bottom: 12px;
+    }
+
+    .expense-form {
+        gap: 12px;
+    }
+
+    .form-group label {
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .btn {
+        padding: 14px 20px;
+        font-size: 0.95rem;
+    }
+
+    .expense-item {
+        padding: 15px 12px;
+        gap: 10px;
+    }
+
+    .expense-description {
+        font-size: 1rem;
+    }
+
+    .expense-amount {
+        font-size: 1.2rem;
+    }
+
+    .expense-category {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+
+    .expense-date {
+        font-size: 0.9rem;
+    }
+
+    .btn-edit,
+    .btn-delete {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+
+    .summary-card {
+        padding: 15px 12px;
+    }
+
+    .summary-card h3 {
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+
+    .summary-amount {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+    }
+
+    .category-breakdown {
+        font-size: 0.85rem;
+        gap: 6px;
+    }
+
+    .category-item {
+        padding: 8px 10px;
+    }
+
+    .empty-message {
+        padding: 30px 20px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .header h1 {
+        font-size: 1.2rem;
+    }
+
+    .summary-amount {
+        font-size: 1.35rem;
+    }
+
+    .expense-amount {
+        font-size: 1.1rem;
+    }
+}
+
+/* Landscape orientation for mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .expenses-list {
+        max-height: 400px;
+    }
+}
+
